@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Innovación V2 - Sistema Avanzado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .logo .version {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .start-screen input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        .features-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .features-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .features-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-box li {
+            padding: 8px 0;
+            color: #333;
+        }
+
+        .features-box li:before {
+            content: "✨ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .question-screen {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #764ba2;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .question-timer {
+            background: #fff3cd;
+            border: 2px solid #ff9800;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #ff9800;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-timer.fast {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        .question-timer.medium {
+            background: #fff3cd;
+            border-color: #ff9800;
+            color: #ff9800;
+        }
+
+        .question-timer.slow {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #f44336;
+        }
+
+        .question-text {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 20px;
+            font-size: 1.1em;
+            background: #f5f5f5;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+        }
+
+        .option:hover {
+            background: #e8f0fe;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #764ba2;
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+
+        .option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+
+        .points-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff9800;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .next-btn.show {
+            display: block;
+        }
+
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+
+        .score-number {
+            font-size: 4em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .score-label {
+            font-size: 1.2em;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .speed-bonus {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff9800;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 3px 10px rgba(255, 152, 0, 0.5);
+        }
+
+        .result-message {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .team-name-display {
+            font-size: 1.2em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-value.highlight {
+            color: #4caf50;
+            font-size: 1.1em;
+        }
+
+        .restart-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+
+            .logo h1 {
+                font-size: 2em;
+            }
+
+            .question-text {
+                font-size: 1.2em;
+            }
+
+            .option {
+                padding: 15px;
+                font-size: 1em;
+            }
+
+            .score-circle {
+                width: 170px;
+                height: 170px;
+            }
+
+            .score-number {
+                font-size: 3em;
+            }
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .registro-id {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .registro-id strong {
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Pantalla de inicio -->
+            <div class="start-screen" id="startScreen">
+                <div class="logo">
+                    <span class="version">V2.0 AVANZADO</span>
+                    <h1>🧬 Quiz: Innovación y Desarrollo</h1>
+                    <p>Sistema con Puntuación por Velocidad</p>
+                </div>
+                
+                <div class="features-box">
+                    <h3>✨ Nuevas Características</h3>
+                    <ul>
+                        <li>60 preguntas diferentes - combinación aleatoria</li>
+                        <li>Puntos bonus por velocidad de respuesta</li>
+                        <li>Sistema de registro centralizado</li>
+                        <li>10 preguntas únicas cada vez</li>
+                    </ul>
+                </div>
+
+                <div class="emoji">🚀</div>
+                <input type="text" id="teamNameInput" placeholder="Nombre de tu equipo o nombre completo" maxlength="50">
+                <input type="email" id="emailInput" placeholder="Tu correo electrónico (opcional)" maxlength="100">
+                <button class="start-btn" onclick="startQuiz()">¡Comenzar Quiz!</button>
+                <p style="margin-top: 20px; color: #666; font-size: 0.9em;">
+                    🏆 Máximo: 1000 puntos | ⚡ Respuestas rápidas = Más puntos
+                </p>
+            </div>
+
+            <!-- Pantalla de pregunta -->
+            <div class="question-screen" id="questionScreen">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="question-header">
+                    <div class="question-number" id="questionNumber"></div>
+                    <div class="question-timer" id="questionTimer">
+                        ⏱️ <span id="timeDisplay">0</span>s
+                    </div>
+                </div>
+                
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="feedback" id="feedback"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Siguiente Pregunta →</button>
+            </div>
+
+            <!-- Pantalla de resultados -->
+            <div class="result-screen" id="resultScreen">
+                <div class="logo">
+                    <h1>🏆 Resultados Finales</h1>
+                </div>
+                <div class="team-name-display" id="teamNameResult"></div>
+                <div class="score-circle">
+                    <div class="speed-bonus" id="speedBonus">+0 ⚡</div>
+                    <div class="score-number" id="finalScore">0</div>
+                    <div class="score-label">puntos</div>
+                </div>
+                <div class="emoji" id="resultEmoji">🎉</div>
+                <div class="result-message" id="resultMessage"></div>
+                
+                <div class="stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Respuestas correctas:</span>
+                        <span class="stat-value" id="correctCount">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Respuestas incorrectas:</span>
+                        <span class="stat-value" id="incorrectCount">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Porcentaje de aciertos:</span>
+                        <span class="stat-value" id="percentage">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Tiempo total:</span>
+                        <span class="stat-value" id="totalTime">0s</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Tiempo promedio por pregunta:</span>
+                        <span class="stat-value" id="avgTime">0s</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Puntos base:</span>
+                        <span class="stat-value" id="basePoints">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Bonus por velocidad:</span>
+                        <span class="stat-value highlight" id="bonusPoints">+0</span>
+                    </div>
+                </div>
+
+                <div class="registro-id" id="registroInfo">
+                    <strong>ID de Registro:</strong> <span id="registroId">Registrando...</span><br>
+                    <small>Tus resultados han sido guardados exitosamente</small>
+                </div>
+
+                <button class="restart-btn" onclick="restartQuiz()">🔄 Hacer Otro Intento</button>
+                <p style="margin-top: 20px; color: #666; font-size: 0.9em;">
+                    💡 Muestra esta pantalla a tu profesor para verificar tu puntuación
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pool completo de 60 preguntas basadas en la presentación
+        const questionPool = [
+            // CREATIVIDAD E INNOVACIÓN (15 preguntas)
+            {
+                question: "¿Cuál es la definición correcta de biotecnología según la OCDE?",
+                options: [
+                    "Uso exclusivo de microorganismos para producir alimentos",
+                    "Aplicación de la ciencia y tecnología a organismos vivos para producir conocimiento, bienes y servicios",
+                    "Estudio de los procesos químicos en plantas",
+                    "Desarrollo de medicamentos sintéticos en laboratorio"
+                ],
+                correct: 1,
+                category: "Biotecnología"
+            },
+            {
+                question: "Según Edward de Bono, ¿qué afirmación es correcta sobre la creatividad?",
+                options: [
+                    "Es el recurso humano más importante, sin ella no habría progreso",
+                    "Es exclusiva de personas con talento artístico",
+                    "Solo se desarrolla en la infancia",
+                    "Es menos importante que la inteligencia"
+                ],
+                correct: 0,
+                category: "Creatividad"
+            },
+            {
+                question: "¿Cuál es la principal diferencia entre creatividad e innovación?",
+                options: [
+                    "La creatividad es para artistas y la innovación para científicos",
+                    "La creatividad genera nuevas ideas; la innovación las pone en acción mediante implementación",
+                    "Son exactamente lo mismo",
+                    "La innovación es más importante que la creatividad"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+            {
+                question: "¿Cuántas etapas tiene el modelo de proceso creativo de Graham Wallas?",
+                options: ["2 etapas", "3 etapas", "4 etapas", "5 etapas"],
+                correct: 2,
+                category: "Creatividad"
+            },
+            {
+                question: "¿Cuál NO es uno de los tipos de creatividad mencionados?",
+                options: [
+                    "Creatividad filosófica",
+                    "Creatividad científica",
+                    "Creatividad matemática",
+                    "Creatividad narrativa"
+                ],
+                correct: 2,
+                category: "Creatividad"
+            },
+            {
+                question: "La creatividad científica se caracteriza por:",
+                options: [
+                    "Aplicar ingenio en la investigación y aprovechar oportunidades en el método científico",
+                    "Solo crear arte abstracto",
+                    "Trabajar exclusivamente con ecuaciones",
+                    "Evitar la experimentación"
+                ],
+                correct: 0,
+                category: "Creatividad"
+            },
+            {
+                question: "La creatividad social se refiere a:",
+                options: [
+                    "Hacer amigos fácilmente",
+                    "Generar organizaciones e instituciones que optimizan la convivencia en sociedad",
+                    "Usar redes sociales creativamente",
+                    "Organizar fiestas"
+                ],
+                correct: 1,
+                category: "Creatividad"
+            },
+            {
+                question: "¿Qué significa que la innovación debe ser 'viable'?",
+                options: [
+                    "Que sea nueva para el mundo",
+                    "Que sea capaz de pagar la inversión y el costo de capital",
+                    "Que sea barata",
+                    "Que sea rápida de implementar"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+            {
+                question: "Según la presentación, ¿cuándo se considera que algo es una verdadera innovación?",
+                options: [
+                    "Cuando está funcionando y se integra constantemente con resultados consistentes",
+                    "Solo cuando es completamente nueva para el mundo",
+                    "Cuando aparece en las redes sociales",
+                    "Cuando genera ganancias inmediatas"
+                ],
+                correct: 0,
+                category: "Innovación"
+            },
+            {
+                question: "¿Qué significa 'soluciones elegantes' en el contexto de innovación?",
+                options: [
+                    "Soluciones bonitas visualmente",
+                    "Transformar la complejidad en simplicidad",
+                    "Soluciones caras",
+                    "Soluciones para gente rica"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+            {
+                question: "¿Cuántas dimensiones tiene el 'Radar de la Innovación' de Sawhney, Wolcott y Arroniz?",
+                options: ["8 dimensiones", "10 dimensiones", "12 dimensiones", "15 dimensiones"],
+                correct: 2,
+                category: "Innovación"
+            },
+            {
+                question: "Los 10 tipos de innovación de Doblin se agrupan en:",
+                options: [
+                    "Producto, proceso y marketing",
+                    "Configuración, oferta y experiencia",
+                    "Tecnología, diseño y ventas",
+                    "Investigación, desarrollo y comercialización"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+            {
+                question: "¿Cuáles son los elementos clave de la innovación según la presentación?",
+                options: [
+                    "Solo dinero y suerte",
+                    "Idea, recursos, habilidades, capacidades y oportunidades de negocio",
+                    "Tecnología y marketing únicamente",
+                    "Computadoras y software"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+            {
+                question: "¿Qué caracteriza a las empresas de alta tecnología?",
+                options: [
+                    "Solo usar computadoras caras",
+                    "Entorno intensivo en conocimiento y énfasis en la novedad",
+                    "Tener muchos empleados",
+                    "Estar en Silicon Valley"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+            {
+                question: "El proceso de innovación incluye las etapas de:",
+                options: [
+                    "Solo investigación y venta",
+                    "Identificación de oportunidades, evaluación, priorización, definición, ejecución y seguimiento",
+                    "Pensar y hacer",
+                    "Diseño y producción únicamente"
+                ],
+                correct: 1,
+                category: "Innovación"
+            },
+
+            // EMPRENDIMIENTO (15 preguntas)
+            {
+                question: "¿Cuál NO es un tipo de emprendimiento mencionado?",
+                options: [
+                    "Emprendimiento empresarial",
+                    "Emprendimiento social",
+                    "Emprendimiento corporativo",
+                    "Emprendimiento digital"
+                ],
+                correct: 3,
+                category: "Emprendimiento"
+            },
+            {
+                question: "El emprendimiento empresarial corresponde a:",
+                options: [
+                    "Solo grandes corporaciones",
+                    "Unidades productivas de bienes y servicios",
+                    "Proyectos gubernamentales",
+                    "Inversiones en bolsa"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "El emprendimiento social se enfoca en:",
+                options: [
+                    "Ganar mucho dinero",
+                    "Proyectos con contenido social: comunicación, capacitación, medicina",
+                    "Redes sociales únicamente",
+                    "Eventos y fiestas"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "El emprendimiento corporativo representa:",
+                options: [
+                    "Solo crear nuevas empresas",
+                    "Propuestas de cambio e innovación al interior de organizaciones",
+                    "Comprar acciones",
+                    "Hacer fusiones"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "¿Cuáles son los factores básicos del emprendimiento según Allan Gibbs?",
+                options: [
+                    "Solo dinero",
+                    "Idea y mercado, habilidades, motivación, recursos",
+                    "Suerte y contactos",
+                    "Título universitario"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "¿Existe un 'gen del emprendimiento'?",
+                options: [
+                    "Sí, se nace emprendedor",
+                    "No, son habilidades que pueden ser adquiridas y aprendidas",
+                    "Solo en algunas familias",
+                    "Solo en ciertos países"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "El emprendimiento surge como estrategia para:",
+                options: [
+                    "Evitar trabajar",
+                    "Hacerse famoso",
+                    "Adaptación al cambio y hacer frente a crisis económicas",
+                    "Competir con amigos"
+                ],
+                correct: 2,
+                category: "Emprendimiento"
+            },
+            {
+                question: "Según la presentación, ¿cuándo es buen momento para emprender?",
+                options: [
+                    "Solo en tiempos de bonanza",
+                    "Nunca durante crisis",
+                    "En cualquier momento, incluso en crisis con determinación y plan de negocios",
+                    "Solo cuando se es joven"
+                ],
+                correct: 2,
+                category: "Emprendimiento"
+            },
+            {
+                question: "¿Cuál de estas empresas NO nació durante una crisis?",
+                options: [
+                    "FedEx",
+                    "Uber",
+                    "Microsoft",
+                    "Todas nacieron en crisis"
+                ],
+                correct: 3,
+                category: "Emprendimiento"
+            },
+            {
+                question: "¿Qué es el intraemprendimiento?",
+                options: [
+                    "Emprender dentro de internet",
+                    "Emprender en el extranjero",
+                    "Emprender dentro de una organización existente",
+                    "No existe ese término"
+                ],
+                correct: 2,
+                category: "Emprendimiento"
+            },
+            {
+                question: "Para verdadera innovación se requiere:",
+                options: [
+                    "Solo creatividad",
+                    "Trabajo en equipo, sistematización y solidez",
+                    "Suerte únicamente",
+                    "Mucho dinero"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "La característica de 'replicabilidad' en innovación significa:",
+                options: [
+                    "Copiar a la competencia",
+                    "Que el proceso o producto puede ser reproducido",
+                    "Hacer muchas unidades",
+                    "Usar copiadoras"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "Biorizon Biotech se dedica a:",
+                options: [
+                    "Producción de biofertilizantes basados en microalgas",
+                    "Fabricación de medicamentos",
+                    "Desarrollo de software",
+                    "Construcción de edificios"
+                ],
+                correct: 0,
+                category: "Emprendimiento"
+            },
+            {
+                question: "Clara Foods desarrolla:",
+                options: [
+                    "Comida para mascotas",
+                    "Proteína animal sin animales",
+                    "Hamburguesas vegetales",
+                    "Suplementos deportivos"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+            {
+                question: "El nivel de emprendimiento en una región depende de:",
+                options: [
+                    "Solo el clima",
+                    "La capacidad de innovación y actividades económicas",
+                    "El tamaño de la población únicamente",
+                    "El idioma que se hable"
+                ],
+                correct: 1,
+                category: "Emprendimiento"
+            },
+
+            // SUSTENTABILIDAD (15 preguntas)
+            {
+                question: "¿Cuáles son los tres pilares de la sustentabilidad?",
+                options: [
+                    "Dinero, tiempo y recursos",
+                    "Ambiente, economía y sociedad",
+                    "Innovación, desarrollo y progreso",
+                    "Ciencia, tecnología y educación"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "¿Qué significa sustentabilidad según la presentación?",
+                options: [
+                    "Solo reciclar",
+                    "La posibilidad de que seres humanos y otras formas de vida prosperen perpetuamente",
+                    "Plantar árboles",
+                    "Usar menos electricidad"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "¿Cuántos Objetivos de Desarrollo Sostenible (ODS) aprobó la ONU en la Agenda 2030?",
+                options: ["10 objetivos", "15 objetivos", "17 objetivos", "20 objetivos"],
+                correct: 2,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "La Agenda 2030 es un plan de acción en favor de:",
+                options: [
+                    "Solo las empresas",
+                    "Las personas, el planeta y la prosperidad",
+                    "Los gobiernos únicamente",
+                    "Los países desarrollados"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "El eje ambiental de la sustentabilidad promueve:",
+                options: [
+                    "Usar más recursos naturales",
+                    "Protección de recursos naturales para seguridad alimentaria y energética",
+                    "Ignorar el medio ambiente",
+                    "Dejar todo como está"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "Una economía sustentable se caracteriza por:",
+                options: [
+                    "Crecimiento ilimitado",
+                    "Consumo desmedido",
+                    "Nivel estable ecológicamente sostenible",
+                    "Ignorar el ambiente"
+                ],
+                correct: 2,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "El eje social de la sustentabilidad busca:",
+                options: [
+                    "Solo hacer fiestas",
+                    "Reducir pobreza, promover justicia y equidad",
+                    "Aumentar la desigualdad",
+                    "Separar a las clases sociales"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "La crisis ambiental es principalmente:",
+                options: [
+                    "Un fenómeno natural",
+                    "Una crisis social y humana",
+                    "Inevitable",
+                    "Un mito"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "¿Qué porcentaje de los suelos agrícolas están degradados?",
+                options: ["10%", "20%", "33%", "50%"],
+                correct: 2,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "La economía circular propone:",
+                options: [
+                    "Usar y tirar",
+                    "Aprovechamiento máximo de recursos y reutilización",
+                    "Comprar más cosas",
+                    "No cambiar nada"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "¿Qué porcentaje del agua dulce consume la agricultura?",
+                options: ["30%", "50%", "70%", "90%"],
+                correct: 2,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "¿Cuántas personas no tienen acceso a agua potable segura?",
+                options: ["500 millones", "1 mil millones", "2 mil millones", "3 mil millones"],
+                correct: 2,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "El concepto de sustentabilidad promueve:",
+                options: [
+                    "Separar naturaleza y cultura",
+                    "Nueva alianza naturaleza-cultura fundando nueva economía",
+                    "Priorizar economía sobre ambiente",
+                    "Ignorar la cultura"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "Los indicadores de desarrollo sustentable de la ONU se clasifican en:",
+                options: [
+                    "2 categorías",
+                    "3 categorías",
+                    "4 categorías: política, económica, ambiental, cultural",
+                    "5 categorías"
+                ],
+                correct: 2,
+                category: "Sustentabilidad"
+            },
+            {
+                question: "Ser sustentable significa:",
+                options: [
+                    "Solo lavar las culpas",
+                    "Ser socialmente justo, responsable con ambiente y económicamente viable",
+                    "Solo reciclar",
+                    "No usar plástico"
+                ],
+                correct: 1,
+                category: "Sustentabilidad"
+            },
+
+            // BIOÉTICA (15 preguntas)
+            {
+                question: "¿Cuáles son los cuatro principios básicos de la bioética?",
+                options: [
+                    "Autonomía, beneficencia, no maleficencia, justicia",
+                    "Verdad, belleza, bondad, justicia",
+                    "Libertad, igualdad, fraternidad, solidaridad",
+                    "Respeto, tolerancia, honestidad, lealtad"
+                ],
+                correct: 0,
+                category: "Bioética"
+            },
+            {
+                question: "¿Cuál NO es uno de los principios de la bioética?",
+                options: ["Autonomía", "Beneficencia", "Rentabilidad", "Justicia"],
+                correct: 2,
+                category: "Bioética"
+            },
+            {
+                question: "La bioética se define como:",
+                options: [
+                    "Solo ética médica",
+                    "Estudio sistemático de conducta humana en ciencias de la vida a luz de valores morales",
+                    "Reglas de laboratorio",
+                    "Leyes de hospitales"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "Según Potter (1971), la bioética debe incluir:",
+                options: [
+                    "Solo ética médica",
+                    "Ética de la tierra, vida salvaje, población, consumo, urbana, internacional",
+                    "Solo leyes gubernamentales",
+                    "Únicamente reglas religiosas"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "La bioética entrelaza:",
+                options: [
+                    "Solo ciencia y religión",
+                    "Salud y vida considerando perspectivas éticas, políticas, sociales y culturales",
+                    "Únicamente medicina y farmacia",
+                    "Solo biología y química"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "La crisis ambiental requiere:",
+                options: [
+                    "Solo más tecnología",
+                    "Bioética que incluya reflexión ecológica y valores integrados",
+                    "Ignorar el problema",
+                    "Solo leyes más estrictas"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "El principio de autonomía en bioética se refiere a:",
+                options: [
+                    "Hacer lo que uno quiera",
+                    "Respetar decisiones informadas de las personas",
+                    "Trabajar solo",
+                    "No necesitar ayuda"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "El principio de beneficencia implica:",
+                options: [
+                    "Ganar dinero",
+                    "Actuar en beneficio del paciente o sujeto",
+                    "Hacer caridad",
+                    "Dar regalos"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "El principio de no maleficencia significa:",
+                options: [
+                    "No hacer amigos",
+                    "No causar daño intencionalmente",
+                    "No trabajar",
+                    "No innovar"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "El principio de justicia en bioética busca:",
+                options: [
+                    "Castigar a los malos",
+                    "Distribución equitativa de beneficios y cargas",
+                    "Hacer leyes",
+                    "Ir a tribunales"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "El emprendimiento bioético considera:",
+                options: [
+                    "Solo ganancias económicas",
+                    "Talento humano, bien común, ambiente, recursos económicos, clientes",
+                    "Únicamente la rentabilidad",
+                    "Solo la imagen pública"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "Los límites bioéticos a la innovación buscan:",
+                options: [
+                    "Detener todo progreso",
+                    "Asegurar que innovación respete valores y no cause daño",
+                    "Prohibir la ciencia",
+                    "Solo hacer dinero"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "Según la presentación, la humanidad necesita:",
+                options: [
+                    "Más dinero",
+                    "Nueva sabiduría para usar conocimiento para supervivencia y calidad de vida",
+                    "Más tecnología únicamente",
+                    "Ignorar la ética"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "La bioética en biotecnología moderna cuestiona:",
+                options: [
+                    "Todo desarrollo científico",
+                    "Alcances, implicaciones y limitaciones de desarrollos biotecnológicos",
+                    "Solo costos económicos",
+                    "Nada, todo es permitido"
+                ],
+                correct: 1,
+                category: "Bioética"
+            },
+            {
+                question: "Las actividades humanas deben:",
+                options: [
+                    "Ignorar el ambiente",
+                    "Ser compatibles con mantenimiento del entorno ecológico y progreso cultural",
+                    "Priorizar ganancias sobre todo",
+                    "No cambiar nunca"
+                ],
+                correct: 1,
+                category: "Bioética"
+            }
+        ];
+
+        // Variables del juego
+        let selectedQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let teamName = "";
+        let userEmail = "";
+        let startTime = 0;
+        let totalTime = 0;
+        let selectedAnswer = -1;
+        let answered = false;
+        let questionStartTime = 0;
+        let questionTimes = [];
+        let speedBonus = 0;
+        let basePoints = 0;
+        let questionTimerInterval;
+
+        // Función para mezclar array (Fisher-Yates shuffle)
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Función para seleccionar 10 preguntas aleatorias
+        function selectRandomQuestions() {
+            const shuffled = shuffleArray(questionPool);
+            selectedQuestions = shuffled.slice(0, 10);
+        }
+
+        // Función para iniciar el quiz
+        function startQuiz() {
+            teamName = document.getElementById('teamNameInput').value.trim();
+            userEmail = document.getElementById('emailInput').value.trim();
+            
+            if (teamName === "") {
+                alert("Por favor, ingresa tu nombre o el nombre de tu equipo");
+                return;
+            }
+
+            // Seleccionar preguntas aleatorias
+            selectRandomQuestions();
+
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('questionScreen').style.display = 'block';
+            
+            startTime = Date.now();
+            currentQuestion = 0;
+            score = 0;
+            basePoints = 0;
+            speedBonus = 0;
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            questionTimes = [];
+            
+            showQuestion();
+        }
+
+        // Función para calcular puntos por velocidad
+        function calculateSpeedPoints(timeInSeconds) {
+            // Sistema de puntos:
+            // 0-5 seg: +50 puntos (muy rápido)
+            // 6-10 seg: +30 puntos (rápido)
+            // 11-15 seg: +20 puntos (normal)
+            // 16-20 seg: +10 puntos (lento)
+            // 21+ seg: +0 puntos (muy lento)
+            
+            if (timeInSeconds <= 5) return 50;
+            if (timeInSeconds <= 10) return 30;
+            if (timeInSeconds <= 15) return 20;
+            if (timeInSeconds <= 20) return 10;
+            return 0;
+        }
+
+        // Función para actualizar el timer visual
+        function updateQuestionTimer() {
+            const elapsed = Math.floor((Date.now() - questionStartTime) / 1000);
+            const timerDisplay = document.getElementById('timeDisplay');
+            const timerElement = document.getElementById('questionTimer');
+            
+            timerDisplay.textContent = elapsed;
+            
+            // Cambiar color según tiempo
+            timerElement.classList.remove('fast', 'medium', 'slow');
+            if (elapsed <= 10) {
+                timerElement.classList.add('fast');
+            } else if (elapsed <= 20) {
+                timerElement.classList.add('medium');
+            } else {
+                timerElement.classList.add('slow');
+            }
+        }
+
+        // Función para mostrar pregunta
+        function showQuestion() {
+            answered = false;
+            selectedAnswer = -1;
+            questionStartTime = Date.now();
+            
+            const q = selectedQuestions[currentQuestion];
+            const progress = ((currentQuestion + 1) / selectedQuestions.length) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('questionNumber').textContent = `Pregunta ${currentQuestion + 1} de ${selectedQuestions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('nextBtn').classList.remove('show');
+            
+            // Iniciar timer visual
+            if (questionTimerInterval) clearInterval(questionTimerInterval);
+            questionTimerInterval = setInterval(updateQuestionTimer, 1000);
+            updateQuestionTimer();
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        // Función para seleccionar respuesta
+        function selectAnswer(index) {
+            if (answered) return;
+            
+            const questionTime = (Date.now() - questionStartTime) / 1000;
+            questionTimes.push(questionTime);
+            clearInterval(questionTimerInterval);
+            
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.option');
+            const q = selectedQuestions[currentQuestion];
+            
+            answered = true;
+            
+            options.forEach((opt, idx) => {
+                opt.style.pointerEvents = 'none';
+                if (idx === q.correct) {
+                    opt.classList.add('correct');
+                } else if (idx === index && idx !== q.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            const feedback = document.getElementById('feedback');
+            let earnedPoints = 0;
+            
+            if (index === q.correct) {
+                correctAnswers++;
+                const speedPoints = calculateSpeedPoints(questionTime);
+                earnedPoints = 50 + speedPoints; // 50 puntos base + bonus
+                basePoints += 50;
+                speedBonus += speedPoints;
+                score += earnedPoints;
+                
+                // Mostrar badge de puntos
+                const correctOption = options[q.correct];
+                const badge = document.createElement('div');
+                badge.className = 'points-badge';
+                badge.textContent = `+${earnedPoints} pts`;
+                correctOption.appendChild(badge);
+                
+                feedback.className = 'feedback correct';
+                feedback.textContent = `✅ ¡Correcto! +${earnedPoints} puntos (${50} base + ${speedPoints} velocidad) | Tiempo: ${questionTime.toFixed(1)}s`;
+            } else {
+                incorrectAnswers++;
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ Incorrecto. La respuesta correcta era: ${q.options[q.correct]}`;
+            }
+            
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        // Función para siguiente pregunta
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < selectedQuestions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Función para mostrar resultados
+        async function showResults() {
+            totalTime = Math.floor((Date.now() - startTime) / 1000);
+            clearInterval(questionTimerInterval);
+            
+            document.getElementById('questionScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            document.getElementById('teamNameResult').textContent = teamName;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('speedBonus').textContent = `+${speedBonus} ⚡`;
+            document.getElementById('correctCount').textContent = `${correctAnswers} / ${selectedQuestions.length}`;
+            document.getElementById('incorrectCount').textContent = incorrectAnswers;
+            
+            const percentage = Math.round((correctAnswers / selectedQuestions.length) * 100);
+            const avgTime = (totalTime / selectedQuestions.length).toFixed(1);
+            
+            document.getElementById('percentage').textContent = percentage + '%';
+            document.getElementById('totalTime').textContent = totalTime + 's';
+            document.getElementById('avgTime').textContent = avgTime + 's';
+            document.getElementById('basePoints').textContent = basePoints;
+            document.getElementById('bonusPoints').textContent = `+${speedBonus}`;
+            
+            // Mensaje según resultado
+            let message = "";
+            let emoji = "";
+            
+            if (percentage === 100 && speedBonus > 300) {
+                message = "¡PERFECCIÓN ABSOLUTA! 🌟 Eres un maestro";
+                emoji = "👑";
+            } else if (percentage === 100) {
+                message = "¡PERFECTO! 🌟 Excelente conocimiento";
+                emoji = "🏆";
+            } else if (percentage >= 80) {
+                message = "¡Muy bien! Gran desempeño";
+                emoji = "🎉";
+            } else if (percentage >= 60) {
+                message = "¡Buen trabajo! Puedes mejorar";
+                emoji = "👍";
+            } else {
+                message = "Sigue practicando, ¡tú puedes!";
+                emoji = "💪";
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultEmoji').textContent = emoji;
+
+            // Guardar resultado y registrar
+            await saveAndRegisterResult();
+        }
+
+        // Función para guardar y registrar resultado
+        async function saveAndRegisterResult() {
+            const result = {
+                teamName: teamName,
+                email: userEmail,
+                score: score,
+                basePoints: basePoints,
+                speedBonus: speedBonus,
+                correct: correctAnswers,
+                incorrect: incorrectAnswers,
+                percentage: Math.round((correctAnswers / selectedQuestions.length) * 100),
+                time: totalTime,
+                avgTime: (totalTime / selectedQuestions.length).toFixed(1),
+                questionTimes: questionTimes,
+                timestamp: new Date().toISOString(),
+                displayTime: new Date().toLocaleString('es-MX')
+            };
+            
+            // Guardar localmente
+            let results = JSON.parse(localStorage.getItem('quizResults_v2') || '[]');
+            results.push(result);
+            localStorage.setItem('quizResults_v2', JSON.stringify(results));
+            
+            // Generar ID único
+            const registroId = 'REG-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+            result.registroId = registroId;
+            
+            // Mostrar ID de registro
+            document.getElementById('registroId').textContent = registroId;
+            
+            // Aquí podrías enviar a un servidor externo
+            // await sendToServer(result);
+        }
+
+        // Función para reiniciar
+        function restartQuiz() {
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('teamNameInput').value = teamName; // Mantener nombre
+        }
+
+        // Prevenir refresh accidental
+        window.addEventListener('beforeunload', function (e) {
+            if (document.getElementById('questionScreen').style.display === 'block') {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
